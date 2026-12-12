@@ -1,0 +1,5 @@
+[lint]
+ignore = ["B008", "BLE001", "UP046", "PYI034", "E501"]
+
+[lint.per-file-ignores]
+"tests/*" = ["S101"]

@@ -1,0 +1,32 @@
+@startuml
+title Жизненный цикл заказа
+
+[*] --> created : create
+
+created --> on_review : route [requires_prescription]
+created --> awaiting_payment : route [not requires_prescription]
+created --> cancelled : cancel
+
+on_review --> awaiting_payment : verify_prescription [verified]
+on_review --> cancelled : verify_prescription [not verified]
+on_review --> cancelled : cancel
+
+awaiting_payment --> paid : mark_paid
+awaiting_payment --> cancelled : expire [срок оплаты истёк]
+awaiting_payment --> cancelled : cancel
+
+paid --> paid : pack [packed = true]
+paid --> paid : assign_courier [courier_assigned = true]
+paid --> in_delivery : start_delivery [packed AND courier_assigned]
+paid --> refunded : cancel
+
+in_delivery --> delivered : deliver
+in_delivery --> refunded : refund
+
+delivered --> completed : confirm_delivery
+delivered --> refunded : refund
+
+completed --> [*]
+cancelled --> [*]
+refunded --> [*]
+@enduml

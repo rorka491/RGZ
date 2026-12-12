@@ -1,0 +1,11 @@
+alembic==1.20.1
+asyncpg==0.32.0
+dishka==1.10.1
+fastapi==0.165.1
+greenlet==3.5.6
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-multipart==0.0.34
+sqlalchemy==2.1.10
+uvicorn==0.56.0
+websockets==17.4
