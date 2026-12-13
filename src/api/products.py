@@ -1,8 +1,8 @@
 from dishka.integrations.fastapi import FromDishka, inject
 from fastapi import APIRouter
+
 from src.db.repositories import ProductRepository
 from src.schemas.product import ProductRead
-
 
 router = APIRouter(prefix="/api/v1/products", tags=["products"])
 
