@@ -88,7 +88,6 @@ async def perform_action(
     actor: str = Header(alias="X-Actor", min_length=1, max_length=128),
 ):
     action = parse_action(action_name)
-    return None
     return await service.perform_action(
         order_id,
         action,
